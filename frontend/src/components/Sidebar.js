@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -13,11 +14,14 @@ import {
   Plus,
   Settings,
   Calendar,
-  BarChart3
+  BarChart3,
+  CheckSquare
 } from 'lucide-react';
 
 const Sidebar = ({ projects, selectedProject, onSelectProject, onProjectsChange }) => {
   const { currentUser } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [showNewProjectDialog, setShowNewProjectDialog] = useState(false);
   const [newProjectName, setNewProjectName] = useState('');
   const [newProjectDesc, setNewProjectDesc] = useState('');
