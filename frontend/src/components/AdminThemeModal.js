@@ -306,16 +306,49 @@ const AdminThemeModal = ({ onClose }) => {
                         </p>
                       </div>
 
+                      <div className="space-y-2">
+                        <Label htmlFor="backgroundFile">Or Upload Background Image (JPG/PNG)</Label>
+                        <Input
+                          id="backgroundFile"
+                          type="file"
+                          accept="image/jpeg,image/png,image/jpg"
+                          onChange={(e) => {
+                            const file = e.target.files[0];
+                            if (file) {
+                              const reader = new FileReader();
+                              reader.onloadend = () => {
+                                setEditingTheme({ ...editingTheme, backgroundImage: reader.result });
+                              };
+                              reader.readAsDataURL(file);
+                            }
+                          }}
+                          className="cursor-pointer"
+                        />
+                        <p className="text-xs text-gray-500">
+                          Upload a local image file (max 2MB recommended)
+                        </p>
+                      </div>
+
                       {editingTheme.backgroundImage && (
-                        <div className="rounded-lg overflow-hidden border border-gray-200">
-                          <img 
-                            src={editingTheme.backgroundImage} 
-                            alt="Background preview" 
-                            className="w-full h-40 object-cover"
-                            onError={(e) => {
-                              e.target.style.display = 'none';
-                            }}
-                          />
+                        <div className="space-y-2">
+                          <Label>Preview</Label>
+                          <div className="rounded-lg overflow-hidden border border-gray-200">
+                            <img 
+                              src={editingTheme.backgroundImage} 
+                              alt="Background preview" 
+                              className="w-full h-40 object-cover"
+                              onError={(e) => {
+                                e.target.style.display = 'none';
+                              }}
+                            />
+                          </div>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setEditingTheme({ ...editingTheme, backgroundImage: '' })}
+                          >
+                            Remove Background Image
+                          </Button>
                         </div>
                       )}
                     </TabsContent>
