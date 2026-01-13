@@ -7,7 +7,6 @@ import { Toaster } from "./components/ui/toaster";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
-import MyTasksPage from "./pages/MyTasksPage";
 import { initializeMockData } from "./mock/mockData";
 
 function App() {
@@ -26,7 +25,7 @@ function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/my-tasks" element={<Dashboard><MyTasksPage /></Dashboard>} />
+              <Route path="/my-tasks" element={<Dashboard />} />
             </Routes>
           </BrowserRouter>
           <Toaster />
