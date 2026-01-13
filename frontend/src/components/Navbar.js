@@ -13,6 +13,7 @@ import {
 } from './ui/dropdown-menu';
 import { Bell, Search, Settings, LogOut, Palette, User } from 'lucide-react';
 import { Input } from './ui/input';
+import Clock from './Clock';
 
 const Navbar = ({ onOpenThemeModal }) => {
   const { currentUser, logout, isAdmin } = useAuth();
