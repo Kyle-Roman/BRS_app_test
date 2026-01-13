@@ -58,9 +58,25 @@ const Sidebar = ({ projects, selectedProject, onSelectProject, onProjectsChange 
             {/* Navigation */}
             <div className="space-y-1">
               <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Navigation</h3>
-              <Button variant="ghost" className="w-full justify-start hover:bg-purple-50 transition-colors">
+              <Button 
+                variant="ghost" 
+                className={`w-full justify-start transition-colors ${
+                  location.pathname === '/dashboard' ? 'bg-purple-50 text-purple-700' : 'hover:bg-purple-50'
+                }`}
+                onClick={() => navigate('/dashboard')}
+              >
                 <LayoutDashboard className="w-4 h-4 mr-3" />
                 Dashboard
+              </Button>
+              <Button 
+                variant="ghost" 
+                className={`w-full justify-start transition-colors ${
+                  location.pathname === '/my-tasks' ? 'bg-purple-50 text-purple-700' : 'hover:bg-purple-50'
+                }`}
+                onClick={() => navigate('/my-tasks')}
+              >
+                <CheckSquare className="w-4 h-4 mr-3" />
+                My Tasks
               </Button>
               <Button variant="ghost" className="w-full justify-start hover:bg-purple-50 transition-colors">
                 <Calendar className="w-4 h-4 mr-3" />
