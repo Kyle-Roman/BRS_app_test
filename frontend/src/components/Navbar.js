@@ -41,6 +41,8 @@ const Navbar = ({ onOpenThemeModal }) => {
 
         {/* Right section */}
         <div className="flex items-center gap-3">
+          <Clock />
+          
           {isAdmin() && (
             <Button 
               variant="ghost" 
