@@ -420,6 +420,52 @@ const AdminThemeModal = ({ onClose }) => {
                         </p>
                       </div>
 
+                      <div className="space-y-2">
+                        <Label htmlFor="buttonFile">Or Upload Button Background (JPG/PNG)</Label>
+                        <Input
+                          id="buttonFile"
+                          type="file"
+                          accept="image/jpeg,image/png,image/jpg"
+                          onChange={(e) => {
+                            const file = e.target.files[0];
+                            if (file) {
+                              const reader = new FileReader();
+                              reader.onloadend = () => {
+                                setEditingTheme({ ...editingTheme, buttonImage: reader.result });
+                              };
+                              reader.readAsDataURL(file);
+                            }
+                          }}
+                          className="cursor-pointer"
+                        />
+                        <p className="text-xs text-gray-500">
+                          Upload a local image for button backgrounds
+                        </p>
+                      </div>
+
+                      {editingTheme.buttonImage && (
+                        <div className="space-y-2">
+                          <Label>Button Background Preview</Label>
+                          <div className="rounded-lg overflow-hidden border border-gray-200 h-20">
+                            <img 
+                              src={editingTheme.buttonImage} 
+                              alt="Button background preview" 
+                              className="w-full h-full object-cover"
+                              onError={(e) => {
+                                e.target.style.display = 'none';
+                              }}
+                            />
+                          </div>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setEditingTheme({ ...editingTheme, buttonImage: '' })}
+                          >
+                            Remove Button Background
+                          </Button>
+                        </div>
+                      )}
+
                       <div className="space-y-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
                         <p className="text-sm mb-2 text-gray-600">Button Preview:</p>
                         <Button 
